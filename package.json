@@ -1,0 +1,59 @@
+{
+  "name": "container-scan",
+  "description": "Check for vulnerabilities in your container image",
+  "type": "module",
+  "main": "src/main.ts",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node24 --format=cjs --outfile=dist/index.cjs --sourcemap --minify && yarn run license",
+    "lint": "yarn run eslint",
+    "format": "yarn run eslint:fix",
+    "test": "vitest run",
+    "license": "generate-license-file --input package.json --output dist/licenses.txt --overwrite --ci --no-spinner --eol lf",
+    "all": "yarn run build && yarn run format && yarn test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crazy-max/ghaction-container-scan.git"
+  },
+  "keywords": [
+    "actions",
+    "docker",
+    "scan",
+    "vulnerabilities",
+    "trivy"
+  ],
+  "author": "CrazyMax",
+  "license": "MIT",
+  "packageManager": "yarn@4.19.0",
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/exec": "^3.0.0",
+    "@actions/http-client": "^4.0.1",
+    "@actions/tool-cache": "^4.0.0",
+    "chalk": "^6.0.1",
+    "lodash.truncate": "^4.4.2",
+    "semver": "^7.8.6",
+    "tmp": "^0.2.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/lodash.truncate": "^4.4.9",
+    "@types/node": "^24.19.4",
+    "@types/semver": "^7.8.0",
+    "@types/tmp": "^0.2.6",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/eslint-plugin": "^1.6.28",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.7",
+    "generate-license-file": "^4.2.5",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
+  }
+}
